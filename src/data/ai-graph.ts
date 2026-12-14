@@ -38,7 +38,7 @@ export const initialNodes: AINode[] = [
   {
     id: 'category-llm-all',
     type: 'llm',
-    position: { x: 0, y: -900 }, // 0°, r=900
+    position: { x: 9, y: -900 }, // 0.6°, r=900
     data: { id: 'category-llm-all', label: 'LLMs', category: 'llm', description: 'All Large Language Models', targetHandle: 'bottom', sourceHandle: 'top' },
   },
   // 2. Image Models (Top-Right, 70°)
@@ -133,7 +133,7 @@ export const initialNodes: AINode[] = [
   {
     id: 'model-minimax',
     type: 'model',
-    position: { x: -676, y: -1450 }, // 335°, r=1600
+    position: { x: -503, y: -1519 }, // 341.7°, r=1600
     data: {
       id: 'model-minimax',
       label: 'MiniMax M3',
@@ -158,14 +158,15 @@ export const initialNodes: AINode[] = [
     position: { x: -569, y: -2125 }, // 345°, r=2200
     data: {
       id: 'model-claude-4-6-opus',
-      label: 'Claude Fable 5.1',
+      label: 'Claude Fable 5.2',
       category: 'llm',
       provider: 'Anthropic',
-      description: 'Anthropic\'s public flagship for demanding reasoning and long-horizon agents (Sep 2026). Opus 5.5 is the recommended default; Sonnet 5.5 is the fast tier, and Haiku 5.5 (Oct 7) adds low-cost adaptive reasoning with 1M context.',
-      defaultNotes: 'Claude Fable 5.1 (Sep 1 2026, claude-fable-5-1, $10/$50, 1M context) is the public flagship. Start with Opus 5.5 (Sep 22, claude-opus-5-5, $4/$20); Sonnet 5.5 (Sep 28, claude-sonnet-5-5, $2/$10) is faster. Haiku 5.5 (Oct 7, claude-haiku-5-5) supports adaptive thinking and 1M context for high-volume work; pricing starts at $0.10/$0.50 per million input/output tokens for prompts up to 100K tokens.',
+      description: 'Anthropic\'s public flagship for long-horizon technical work (Nov 9 2026). Up to 30% faster than Fable 5.1 and priced at $8/$40. Opus 5.5 stays the recommended daily driver; Sonnet 5.5 and Haiku 5.5 are the faster and cheaper tiers.',
+      defaultNotes: 'Claude Fable 5.2 (Nov 9 2026, claude-fable-5-2) is the public flagship: 1M context, 128K max output, $8/$40 per million tokens. Fable 5.1 remains available as a legacy model. Start with Opus 5.5 for most coding; move up to Fable 5.2 when the task is longer and more open-ended. Mythos 5.2 is the same model for verified cyber and life-sciences orgs.',
       releaseDate: '2026',
-      link: 'https://platform.claude.com/docs/en/models/overview',
+      link: 'https://platform.claude.com/docs/en/models/fable-5-2/overview',
       variants: [
+        { label: 'Claude Fable 5.2', id: 'claude-fable-5-2' },
         { label: 'Claude Fable 5.1', id: 'claude-fable-5-1' },
         { label: 'Claude Opus 5.5', id: 'claude-opus-5-5' },
         { label: 'Claude Sonnet 5.5', id: 'claude-sonnet-5-5' },
@@ -176,40 +177,22 @@ export const initialNodes: AINode[] = [
     },
   },
   {
-    id: 'model-glm',
-    type: 'model',
-    position: { x: -139, y: -1594 }, // 355°, r=1600
-    data: {
-      id: 'model-glm',
-      label: 'GLM 5.3',
-      category: 'llm',
-      provider: 'Zhipu AI',
-      description: 'Open-weights flagship (Aug 2026) for agentic coding; GLM-5.3-Flash is the natively multimodal, low-cost sibling (FlashX at 200 tok/s, Sep 2026).',
-      releaseDate: '2026',
-      link: 'https://docs.z.ai/',
-      variants: [
-        { label: 'GLM-5.3', id: 'glm-5.3' },
-        { label: 'GLM-5.3-Flash', id: 'glm-5.3-flash' },
-        { label: 'GLM-5.3-FlashX', id: 'glm-5.3-flashx' },
-        { label: 'GLM-5.2', id: 'glm-5.2' }
-      ],
-      targetHandle: 'bottom'
-    },
-  },
-  {
     id: 'model-gpt5-2',
     type: 'model',
     position: { x: 192, y: -2192 }, // 5°, r=2200
     data: {
       id: 'model-gpt5-2',
-      label: 'GPT-6 Astra',
+      label: 'GPT-6.3 Astra',
       category: 'llm',
       provider: 'OpenAI',
-      description: 'OpenAI flagship for coding, computer use and agents; 1.05M context. GPT-6.1 Sol adds Ultrafast (Oct 8 2026); GPT-6 Luna supports the beta Decisions API.',
-      defaultNotes: 'Oct 2026: GPT-6 Astra remains the flagship ($10/$50 per million input/output tokens). GPT-6.1 Sol is the cost-balanced tier ($2/$10), with Ultrafast added Oct 8. GPT-6 Luna is the high-volume tier ($0.10/$0.50); its beta Decisions API launched Oct 6.',
+      description: 'OpenAI flagship for coding, visual design, and professional work (Dec 11 2026). API id gpt-6.3-astra; pricing matches GPT-6.2 Astra at $8/$40 per million tokens. Audio and video understanding roll out in ChatGPT and Codex.',
+      defaultNotes: 'GPT-6.3 Astra launched Dec 11 2026 in ChatGPT, Codex, and the API (gpt-6.3-astra). GPT-6.2 Astra and Sol arrived Nov 17 (gpt-6.2-astra, gpt-6.2-sol). GPT-6.1 Sol remains the cost-balanced tier; GPT-6 Luna is the high-volume tier.',
       releaseDate: '2026',
       link: 'https://developers.openai.com/api/docs/models',
       variants: [
+        { label: 'GPT-6.3 Astra', id: 'gpt-6.3-astra' },
+        { label: 'GPT-6.2 Astra', id: 'gpt-6.2-astra' },
+        { label: 'GPT-6.2 Sol', id: 'gpt-6.2-sol' },
         { label: 'GPT-6 Astra', id: 'gpt-6-astra' },
         { label: 'GPT-6.1 Sol', id: 'gpt-6.1-sol' },
         { label: 'GPT-6 Sol', id: 'gpt-6-sol' },
@@ -222,16 +205,19 @@ export const initialNodes: AINode[] = [
   {
     id: 'model-gemini-3',
     type: 'model',
-    position: { x: 414, y: -1545 }, // 15°, r=1600
+    position: { x: 232, y: -1583 }, // 8.3°, r=1600
     data: {
       id: 'model-gemini-3',
-      label: 'Gemini 4 Argon',
+      label: 'Gemini 4 Carbon',
       category: 'llm',
       provider: 'Google',
-      description: 'Google\'s public flagship (GA Oct 13 2026) for complex coding, agents, math, and science; unified 1M context and optional long decode up to 1M tokens. Gemini 3.8 Flash remains the workhorse, while 3.1 Pro is the preview Pro tier.',
+      description: 'Google\'s strongest public Gemini 4 model (Nov 2026) for complex coding, science, and cybersecurity. Neon is the faster frontier tier and Hydrogen is the everyday agent tier. Argon is deprecated and routes to Carbon from Dec 15 2026.',
       releaseDate: '2026',
       link: 'https://ai.google.dev/gemini-api/docs/models',
       variants: [
+        { label: 'Gemini 4 Carbon', id: 'gemini-4-carbon' },
+        { label: 'Gemini 4 Neon', id: 'gemini-4-neon' },
+        { label: 'Gemini 4 Hydrogen', id: 'gemini-4-hydrogen' },
         { label: 'Gemini 4 Argon', id: 'gemini-4-argon' },
         { label: 'Gemini 3.8 Flash', id: 'gemini-3.8-flash' },
         { label: 'Gemini 3.1 Pro', id: 'gemini-3.1-pro-preview' },
@@ -241,7 +227,7 @@ export const initialNodes: AINode[] = [
         { label: 'Gemini Deep Research', id: 'deep-research-preview-04-2026' }
       ],
       targetHandle: 'bottom',
-      defaultNotes: 'Argon became generally available Oct 13 2026. Its 1,048,576-token window is shared by input, thinking and output; optional long decode requires background execution. Gemini 3.7 Flash was deprecated Oct 8 and routes to 3.8 Flash.',
+      defaultNotes: 'Carbon, Neon, and Hydrogen are the current Gemini 4 text models (Nov 2026), each with a 1M context. gemini-4-argon is deprecated; from Dec 15 2026 API calls route to gemini-4-carbon. Gemini 4 Live and Live Translate (Dec 2) are separate real-time audio models.',
       isNew: true,
     },
   },
@@ -254,14 +240,16 @@ export const initialNodes: AINode[] = [
       label: 'DeepSeek V4.1 Flash',
       category: 'llm',
       provider: 'DeepSeek',
-      description: 'New Causal Encoder–Decoder MoE (Sep 2026) with native vision and 1M context; MIT weights. V4 Pro remains on deepseek-v4-pro.',
+      description: 'DeepSeek-V4.1-Flash-1214 went live on the web, app, and API on Dec 14 2026. Call it as deepseek-flash (1M context, vision, tool calls). V4 Pro stays on deepseek-v4-pro.',
       releaseDate: '2026',
-      link: 'https://api-docs.deepseek.com/',
+      link: 'https://api-docs.deepseek.com/updates/',
       variants: [
         { label: 'DeepSeek-V4.1 Flash', id: 'deepseek-flash' },
         { label: 'DeepSeek-V4 Pro', id: 'deepseek-v4-pro' }
       ],
-      targetHandle: 'bottom'
+      targetHandle: 'bottom',
+      defaultNotes: 'The Dec 14 checkpoint keeps the deepseek-flash name and price. Legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp still route to this checkpoint. Computer use works through DeepSeek Harness, Codex, Claude Code, and OpenCode.',
+      isNew: true,
     },
   },
   {
@@ -270,17 +258,20 @@ export const initialNodes: AINode[] = [
     position: { x: 918, y: -1311 }, // 35°, r=1600
     data: {
       id: 'model-kimi-2-5',
-      label: 'Kimi K3',
+      label: 'Kimi K3.1 Pro',
       category: 'llm',
       provider: 'Moonshot AI',
-      description: 'Open-weights 2.8T-param MoE, multimodal with 1M context; #1 on WebDev Arena. Launched Jul 16, 2026; weights released Jul 27.',
+      description: 'Moonshot\'s current flagship (kimi-k3.1-pro): a 3T-class multimodal model with a 1M context, aimed at coding, 3D, and financial work. K3 remains the previous open-weights flagship.',
       releaseDate: '2026',
-      link: 'https://platform.kimi.ai/docs',
+      link: 'https://platform.kimi.ai/docs/models',
       variants: [
+        { label: 'Kimi K3.1 Pro', id: 'kimi-k3.1-pro' },
+        { label: 'Kimi K3.1 Pro Highspeed', id: 'kimi-k3.1-pro-highspeed' },
         { label: 'Kimi K3', id: 'kimi-k3' },
-        { label: 'Kimi K2.7-Code', id: 'kimi-k2.7-code' },
-        { label: 'Kimi K2.6', id: 'kimi-k2.6' }
+        { label: 'Kimi K2.7-Code', id: 'kimi-k2.7-code' }
       ],
+      defaultNotes: 'kimi-k3.1-pro-highspeed is the same model at about 2–3× speed. K2.7 Code and K2.6 are closed to new accounts and are expected to retire at the end of Dec 2026.',
+      isNew: true,
       targetHandle: 'bottom'
     },
   },
@@ -331,13 +322,14 @@ export const initialNodes: AINode[] = [
     position: { x: 1994, y: -930 }, // 65°, r=2200
     data: {
       id: 'model-nano-banana',
-      label: 'Nano Banana 2.1',
+      label: 'Nano Banana 3',
       category: 'image',
       provider: 'Google',
-      description: 'Image generation and conversational editing (GA Oct 2026), with stronger text rendering, multi-turn consistency, search grounding, and 1K–4K output.',
+      description: 'Google\'s flagship image model (GA Dec 8 2026). Native transparency, layer decomposition, mask editing, and output up to 8K. Model id gemini-nano-banana-3, global endpoint only.',
       releaseDate: '2026',
-      link: 'https://ai.google.dev/gemini-api/docs/image-generation',
+      link: 'https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3',
       variants: [
+        { label: 'Nano Banana 3', id: 'gemini-nano-banana-3' },
         { label: 'Nano Banana 2.1', id: 'gemini-nano-banana-2.1' },
         { label: 'Nano Banana Pro', id: 'gemini-3-pro-image' },
         { label: 'Nano Banana 2 Lite', id: 'gemini-3.1-flash-lite-image' }
@@ -368,7 +360,6 @@ export const initialNodes: AINode[] = [
       ],
       targetHandle: 'left',
       isDarker: true,
-      isNew: true,
     },
   },
   {
@@ -390,7 +381,6 @@ export const initialNodes: AINode[] = [
       ],
       targetHandle: 'left',
       defaultNotes: 'Model IDs shown are for Volcengine Model Ark; BytePlus uses its dola-* equivalents.',
-      isNew: true,
     },
   },
 
@@ -413,7 +403,6 @@ export const initialNodes: AINode[] = [
         { label: 'Genjutsu Motion Transfer', id: 'higgsfield/genjutsu/motion-transfer/v1.0' }
       ],
       targetHandle: 'left',
-      isNew: true,
     },
   },
   {
@@ -547,7 +536,6 @@ export const initialNodes: AINode[] = [
         { label: 'Gemini 4 Argon', id: 'gemini-4-argon' }
       ],
       targetHandle: 'left',
-      isNew: true
     },
   },
   {
@@ -559,10 +547,11 @@ export const initialNodes: AINode[] = [
       label: 'Claude app',
       category: 'ai-ide',
       icon: { type: 'simple', slug: 'claude' },
-      description: 'Anthropic desktop coding environment with local, cloud, and SSH sessions. Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5 (Oct 2026).',
+      description: 'Anthropic desktop coding environment with local, cloud, and SSH sessions. Fable 5.2 (Nov 9 2026), Opus 5.5, Sonnet 5.5, and Haiku 5.5.',
       releaseDate: '2026',
       link: 'https://code.claude.com/docs/en/desktop',
       variants: [
+        { label: 'Claude Fable 5.2', id: 'claude-fable-5-2' },
         { label: 'Claude Fable 5.1', id: 'claude-fable-5-1' },
         { label: 'Claude Opus 5.5', id: 'claude-opus-5-5' },
         { label: 'Claude Sonnet 5.5', id: 'claude-sonnet-5-5' },
@@ -604,10 +593,11 @@ export const initialNodes: AINode[] = [
       label: 'Codex App',
       category: 'ai-ide',
       icon: { type: 'url', src: 'https://developers.openai.com/favicon.svg' },
-      description: "OpenAI's coding workspace in the ChatGPT desktop app on macOS and Windows. GPT-6.1 Sol Ultrafast became available on eligible plans in Oct 2026.",
+      description: "OpenAI's coding workspace in the ChatGPT desktop app on macOS and Windows. GPT-6.3 Astra rolled out to Codex on Dec 11 2026.",
       releaseDate: '2026',
       link: 'https://learn.chatgpt.com/docs/app',
       variants: [
+        { label: 'GPT-6.3 Astra', id: 'gpt-6.3-astra' },
         { label: 'GPT-6 Astra', id: 'gpt-6-astra' },
         { label: 'GPT-6.1 Sol', id: 'gpt-6.1-sol' },
         { label: 'GPT-6 Sol', id: 'gpt-6-sol' },
@@ -639,7 +629,6 @@ export const initialNodes: AINode[] = [
         { label: 'OpenCode', id: 'opencode-cli' }
       ],
       targetHandle: 'top',
-      isNew: true,
     },
   },
   {
@@ -664,7 +653,6 @@ export const initialNodes: AINode[] = [
         { label: 'Codex CLI', id: 'codex-cli' }
       ],
       targetHandle: 'top',
-      isNew: true,
     },
   },
 
@@ -678,16 +666,18 @@ export const initialNodes: AINode[] = [
       label: 'OpenCode',
       category: 'cli-agent',
       icon: { type: 'url', src: 'https://opencode.ai/favicon.svg' },
-      description: 'Open-source coding agent with terminal, desktop, and IDE interfaces; 75+ model providers. Maintained 1.x is v1.19.0 (Oct 2026), with an explicit upgrade path to OpenCode 2.',
+      description: 'Open-source coding agent with terminal, desktop, and IDE interfaces. This setup runs DeepSeek V4.1 Flash and Kimi K3.1 Pro through it, alongside the other providers.',
       releaseDate: '2025',
       link: 'https://opencode.ai/docs',
       variants: [
+        { label: 'DeepSeek V4.1 Flash', id: 'deepseek-flash' },
+        { label: 'Kimi K3.1 Pro', id: 'kimi-k3.1-pro' },
         { label: 'OpenCode CLI', id: 'opencode-cli' }
       ],
       targetHandle: 'top',
       isDarker: true,
-      defaultNotes: 'OpenCode 1.19.0 adds the OpenCode 2 major-upgrade path and accepts the OpenAI ultrafast service tier. Updates are now requested explicitly rather than installed automatically.',
       isNew: true,
+      defaultNotes: 'This setup calls deepseek-flash and kimi-k3.1-pro from OpenCode. OpenCode 1.19.0 adds the OpenCode 2 upgrade path.',
     },
   },
   {
@@ -712,7 +702,6 @@ export const initialNodes: AINode[] = [
       ],
       targetHandle: 'right',
       defaultNotes: 'Gemini 3.1 Pro is Enterprise-only. Claude Opus/Sonnet 5.5 require Pro (non-trial), Ultra, or Enterprise. Gemini 3.7 Flash is deprecated and routes to 3.8 Flash.',
-      isNew: true,
     },
   },
   {
@@ -724,10 +713,11 @@ export const initialNodes: AINode[] = [
       label: 'Codex CLI',
       category: 'cli-agent',
       icon: { type: 'url', src: 'https://developers.openai.com/favicon.svg' },
-      description: "OpenAI's terminal agent (v0.162.1, Oct 9 2026), with managed worktrees, task pinning and TUI reliability fixes. GPT-6.1 Sol Ultrafast supports eligible plans.",
+      description: "OpenAI's terminal agent. GPT-6.3 Astra (gpt-6.3-astra) rolled out to Codex on Dec 11 2026, with the 6.2 and 6.1 tiers still available.",
       releaseDate: '2026',
       link: 'https://learn.chatgpt.com/docs/codex/cli',
       variants: [
+        { label: 'GPT-6.3 Astra', id: 'gpt-6.3-astra' },
         { label: 'GPT-6 Astra', id: 'gpt-6-astra' },
         { label: 'GPT-6.1 Sol', id: 'gpt-6.1-sol' },
         { label: 'GPT-6 Sol', id: 'gpt-6-sol' },
@@ -748,10 +738,11 @@ export const initialNodes: AINode[] = [
       label: 'Claude Code',
       category: 'cli-agent',
       icon: { type: 'simple', slug: 'claude' },
-      description: 'Anthropic\'s official terminal agent (v2.1.296, Oct 2026). Fable 5.1, Opus 5.5, Sonnet 5.5, and Haiku 5.5; model aliases depend on the provider.',
+      description: 'Anthropic\'s official terminal agent. Fable 5.2 is selectable with /model fable in Claude Code 2.1.321 or later (Nov 9 2026). Opus 5.5, Sonnet 5.5, and Haiku 5.5 remain.',
       releaseDate: '2025',
       link: 'https://code.claude.com/docs',
       variants: [
+        { label: 'Claude Fable 5.2', id: 'claude-fable-5-2' },
         { label: 'Claude Fable 5.1', id: 'claude-fable-5-1' },
         { label: 'Claude Opus 5.5', id: 'claude-opus-5-5' },
         { label: 'Claude Sonnet 5.5', id: 'claude-sonnet-5-5' },
@@ -761,7 +752,7 @@ export const initialNodes: AINode[] = [
       targetHandle: 'right',
       isDarker: true,
       isNew: true,
-      defaultNotes: 'Haiku 5.5 needs Claude Code 2.1.293 or newer. Anthropic API aliases select the latest models; some third-party providers still resolve Sonnet/Haiku aliases to older versions.',
+      defaultNotes: 'Fable 5.2 needs Claude Code 2.1.321 or newer (/model fable). Haiku 5.5 needs 2.1.293 or newer. Some third-party providers still resolve Sonnet/Haiku aliases to older versions.',
     },
   },
   {
@@ -773,18 +764,18 @@ export const initialNodes: AINode[] = [
       label: 'Kimi Code CLI',
       category: 'cli-agent',
       icon: { type: 'url', src: 'https://platform.moonshot.ai/favicon.ico' },
-      description: 'Moonshot AI\'s open-source terminal agent (kimi, v2.4.0, Oct 2026). Subagents, MCP, video input, Claude Code/Codex session imports, explicit plan review, and ACP integration.',
+      description: 'Moonshot AI\'s terminal agent. The public flagship is Kimi K3.1 Pro (kimi-k3.1-pro); K3 remains available. K2.7 Code is closing to new accounts.',
       releaseDate: '2026',
       link: 'https://github.com/MoonshotAI/kimi-code',
       variants: [
-        { label: 'Kimi K3 (Coding API)', id: 'k3' },
-        { label: 'Kimi for Coding', id: 'kimi-for-coding' },
-        { label: 'Kimi for Coding Highspeed', id: 'kimi-for-coding-highspeed' },
+        { label: 'Kimi K3.1 Pro', id: 'kimi-k3.1-pro' },
+        { label: 'Kimi K3.1 Pro Highspeed', id: 'kimi-k3.1-pro-highspeed' },
+        { label: 'Kimi K3', id: 'kimi-k3' },
         { label: 'Kimi Code CLI', id: 'kimi-code-cli' }
       ],
       targetHandle: 'right',
-      defaultNotes: 'The managed Coding API uses k3, kimi-for-coding, and kimi-for-coding-highspeed. The public Moonshot API uses kimi-k3; provider/model IDs must match the selected endpoint.',
       isNew: true,
+      defaultNotes: 'Public Moonshot calls use kimi-k3.1-pro or kimi-k3. The older Coding API ids k3 and kimi-for-coding are a different endpoint. K2.7 Code retires for new accounts at the end of Dec 2026.',
     },
   },
   {
@@ -805,7 +796,6 @@ export const initialNodes: AINode[] = [
         { label: 'Grok Build', id: 'grok-build' }
       ],
       targetHandle: 'right',
-      isNew: true,
       defaultNotes: 'The CLI includes session export, cross-session memory, plugins, managed worktrees, and an agent dashboard.',
     },
   },
@@ -827,7 +817,6 @@ export const initialNodes: AINode[] = [
         { label: 'Cmux', id: 'cmux' }
       ],
       targetHandle: 'right',
-      isNew: true,
     },
   },
   {
@@ -847,7 +836,6 @@ export const initialNodes: AINode[] = [
         { label: 'Warp AI', id: 'warp-ai' }
       ],
       targetHandle: 'right',
-      isNew: true,
     },
   },
 
@@ -869,7 +857,6 @@ export const initialNodes: AINode[] = [
       ],
       targetHandle: 'right',
       defaultNotes: 'Oct 11 release preserves reasoning across resumed chats and adds stable/main update-channel controls for source installs. Desktop, CLI, Docker, and Hermes Cloud update through their respective channels.',
-      isNew: true,
     },
   },
   {
@@ -886,7 +873,6 @@ export const initialNodes: AINode[] = [
       link: 'https://docs.openclaw.ai/',
       releaseDate: '2026',
       targetHandle: 'right',
-      isNew: true,
     },
   },
 ];
@@ -933,7 +919,6 @@ export const initialEdges: Edge[] = [
   { id: 'e-cat-llm-gemma', source: 'category-llm-all', target: 'model-gemma-4', style: { stroke: '#17C964', strokeWidth: 2 } },
   { id: 'e-cat-llm-qwen', source: 'category-llm-all', target: 'model-qwen-3-6', style: { stroke: '#17C964', strokeWidth: 2 } },
   { id: 'e-cat-llm-minimax', source: 'category-llm-all', target: 'model-minimax', style: { stroke: '#17C964', strokeWidth: 2 } },
-  { id: 'e-cat-llm-glm', source: 'category-llm-all', target: 'model-glm', style: { stroke: '#17C964', strokeWidth: 2 } },
   { id: 'e-cat-llm-kimi', source: 'category-llm-all', target: 'model-kimi-2-5', style: { stroke: '#17C964', strokeWidth: 2 } },
   { id: 'e-cat-llm-grok', source: 'category-llm-all', target: 'model-grok-4-5', style: { stroke: '#17C964', strokeWidth: 2 } },
   { id: 'e-cat-llm-deepseek', source: 'category-llm-all', target: 'model-deepseek-v4', style: { stroke: '#17C964', strokeWidth: 2 } },
@@ -981,4 +966,6 @@ export const initialEdges: Edge[] = [
 
   // Open Agents (Connect to many)
   { id: 'e-opencode-gpt52', source: 'tool-opencode', target: 'model-gpt5-2', style: { stroke: '#3b82f6', strokeWidth: 1, strokeDasharray: '5,5', opacity: 0.5 } },
+  { id: 'e-opencode-deepseek', source: 'tool-opencode', target: 'model-deepseek-v4', style: { stroke: '#3b82f6', strokeWidth: 1, strokeDasharray: '5,5', opacity: 0.5 } },
+  { id: 'e-opencode-kimi', source: 'tool-opencode', target: 'model-kimi-2-5', style: { stroke: '#3b82f6', strokeWidth: 1, strokeDasharray: '5,5', opacity: 0.5 } },
 ];
